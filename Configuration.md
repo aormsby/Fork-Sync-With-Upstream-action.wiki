@@ -117,8 +117,8 @@ Some of you have specific syncing needs that aren't covered by default settings,
 
 This sync action will not handle merging commit conflicts for you. That's your mess to figure out. However, you _can_ do basic conflict selection between 'theirs' or 'ours' using the `git_pull_args` input. Be careful with the results.
 
-To overwrite and keep the upstream repo commits => `git_pull_args: '-s recursive -XTheirs'`
-To overwrite and keep the target repo commits => `git_pull_args: '-s recursive -XOurs'`
+To overwrite and keep the upstream repo commits => `git_pull_args: '-s recursive -Xtheirs'`
+To overwrite and keep the target repo commits => `git_pull_args: '-s recursive -Xours'`
 
 ### When your target and upstream branches don't share a common ancestor
 
