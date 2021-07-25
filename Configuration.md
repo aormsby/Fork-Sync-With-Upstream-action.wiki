@@ -25,22 +25,6 @@
 | git_config_email            |           | 'action@github.com'         |                            |
 | git_config_pull_rebase      |           | 'false'                     |                            |
 
-# Input Change Table (v2 -> v3)
-
-| v2                     | v3                          |
-| ---------------------- | --------------------------- |
-| github_token           | upstream_repo_access_token  |
-| upstream_repository    | upstream_sync_repo          |
-| upstream_branch        | upstream_sync_branch        |
-| target_branch          | target_sync_branch          |
-| git_checkout_args      | target_branch_checkout_args |
-| git_push_args          | target_branch_push_args     |
-| git_fetch_args         | **\<removed\>**             |
-| git_pull_args          | upstream_pull_args          |
-| git_user               | git_config_user             |
-| git_email              | git_config_email            |
-| git_pull_rebase_config | git_config_pull_rebase      |
-
 # Output Variables
 
 | Name            | Output     | Description |
@@ -63,6 +47,22 @@ The syntax for checking outputs in workflows is very specific. If you have synta
 ```
 
 New outputs can be added on request. Please [open an issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues) describing your needs, and we can work out a good solution.
+
+# Input Change Table (v2 -> v3)
+
+| v2                     | v3                          |
+| ---------------------- | --------------------------- |
+| github_token           | upstream_repo_access_token  |
+| upstream_repository    | upstream_sync_repo          |
+| upstream_branch        | upstream_sync_branch        |
+| target_branch          | target_sync_branch          |
+| git_checkout_args      | target_branch_checkout_args |
+| git_push_args          | target_branch_push_args     |
+| git_fetch_args         | **\<removed\>**             |
+| git_pull_args          | upstream_pull_args          |
+| git_user               | git_config_user             |
+| git_email              | git_config_email            |
+| git_pull_rebase_config | git_config_pull_rebase      |
 
 # Setup Notes
 
