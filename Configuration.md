@@ -63,6 +63,7 @@ New outputs can be added on request. Please [open an issue](https://github.com/a
 | git_user               | git_config_user             |
 | git_email              | git_config_email            |
 | git_pull_rebase_config | git_config_pull_rebase      |
+| domain                 | host_domain                 |
 
 # Setup Notes
 
