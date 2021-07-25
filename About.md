@@ -2,7 +2,7 @@
 
 ## New in v3
 
-**Important:** Some input variable names were changed for v3 to improve clarity. Please see the [input change]() table for reference.
+**Important:** Some input variable names were changed for v3 to improve clarity. Please see the [input change table](https://github.com/aormsby/Fork-Sync-With-Upstream-action/wiki/Configuration#input-change-table-v2---v3) for reference.
 
 Implementation of some features may have changed between v2/v3, but the action includes all features from v2. Additionally, v3 brings the following functionality --
 
@@ -17,7 +17,7 @@ Setting the input var `test_mode: true` enables a set of input tests designed to
     - If private, does `upstream_repo_access_token` provide access?
 - Are git user/email/pull configuration successful? And do they correctly reset?
 
-If you have any failed tests, your action input values are likely incorrect or something is missing in your setup. Running test mode before deployment can help avoid several issues. See [setup notes]() for help configuring the action.
+If you have any failed tests, your action input values are likely incorrect or something is missing in your setup. Running test mode before deployment can help avoid several issues. See [setup notes](https://github.com/aormsby/Fork-Sync-With-Upstream-action/wiki/Configuration#setup-notes) for help configuring the action.
 
 Suggestions for more tests are welcome! Please [open an issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues) to share your ideas.
 
