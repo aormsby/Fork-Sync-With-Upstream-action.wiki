@@ -85,7 +85,7 @@ Setting the `ref` input to the same value your `target_sync_branch` will check o
 
 Now, let's say you want the checkout step to check out a different branch because your workflow includes work beyond just the upstream sync. For example, you set `ref: main` and later `target_sync_branch: my-target-branch`. Well, the sync action will try to check out your target branch and fail. Why?? Because the checkout action didn't pull the refs to your target branch!
 
-We can solve this by adding `fetch-depth: 0` to the checkout step beneath the ref. Instead of checking out only the head of the specified branch, this will fetch all history for all branches and tags, which includes the target branch you want.
+You can solve this by adding `fetch-depth: 0` to the checkout step beneath the ref. Instead of checking out only the head of the specified branch, this will fetch all history for all branches and tags, which includes the target branch you want.
 
 > **Caution:** Fetching all history is probably slow and undesirable for very large repos. Use this option wisely.
 
