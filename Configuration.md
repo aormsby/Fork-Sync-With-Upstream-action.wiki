@@ -11,7 +11,7 @@
 | upstream_sync_branch       | :white_check_mark: |         | 'master', 'main', 'my-branch'            |
 | test_mode                  |                    | false   | true / false                             |
 
-**Important:** `target_repo_token` must always be passed with `${{ secrets.GITHUB_TOKEN }}` as its value. See [setup notes]() below for details.
+**Important:** `target_repo_token` must always be passed with `${{ secrets.GITHUB_TOKEN }}` as its value. See [setup notes](#setup-notes) below for details.
 
 ## Advanced Use
 
@@ -70,7 +70,7 @@ Most of the sync action setup is pretty straightforward, but there have been som
 
 ## Public & Private Upstream Repos
 
-In my [sample workflow](), I use Github's [actions/checkout]() action as the first step in order to quickly check out the target repo. Unless you have a custom checkout step in place, it's pretty likely you'll be using this same action.
+In my [sample workflow](https://github.com/aormsby/Fork-Sync-With-Upstream-action/tree/v3-rewrite#sample-workflow), I use Github's [actions/checkout](https://github.com/actions/checkout) action as the first step in order to quickly check out the target repo. Unless you have a custom checkout step in place, it's pretty likely you'll be using this same action.
 
 If your upstream repo is **public**, you can use a rather simple setup for checkout.
 
