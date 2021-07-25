@@ -1,40 +1,6 @@
-# Features
+# Input Variables (v3)
 
-## New in v3
-
-**Important:** Some input variable names were changed for v3 to improve clarity. Please see the [input change]() table for reference.
-
-Implementation of some features may have changed between v2/v3, but the action includes all features from v2. Additionally, v3 brings the following functionality --
-
-### Test Mode
-
-Setting the input var `test_mode: true` enables a set of input tests designed to help with your action setup. The tests will run instead of the action, and they will verify the following things:
-
-- Does the `target_sync_branch` exist in the target repo?
-- Does the `upstream_sync_repo` exist?
-- Does the `upstream_sync_branch` exist in the upstream repo?
-- Are you authorized to access the upstream repo?
-    - If private, does `upstream_repo_access_token` provide access?
-- Are git user/email/pull configuration successful? And do they correctly reset?
-
-If you have any failed tests, your action input values are likely incorrect or something is missing in your setup. Running test mode before deployment can help avoid several issues. See [setup notes]() for help configuring the action.
-
-Suggestions for more tests are welcome! Please [open an issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues) to share your ideas.
-
-## v2.4
-
-- Keep a single branch up to date with the latest commits from a branch on a remote repo
-- Include a token to sync commits from a private upstream repo (HTTPS auth only)
-- Custom configuration for git command options throughout the process - checkout, pull, push, log, etc.
-- Custom settings options for git config - user, email, and pull settings - used during the action and reset when the step is complete
-
-After v2.4, no further work will be done for v2. All future updates will be for v3 and higher.
-
-# Configuration
-
-## Input Variables (v3)
-
-### Core Use
+## Core Use
 
 | Name                       |     Required?      | Default | Example                                  |
 | -------------------------- | :----------------: | ------- | ---------------------------------------- |
@@ -47,7 +13,7 @@ After v2.4, no further work will be done for v2. All future updates will be for 
 
 **Important:** `target_repo_token` must always be passed with `${{ secrets.GITHUB_TOKEN }}` as its value. See [setup notes]() below for details.
 
-### Advanced Use
+## Advanced Use
 
 | Name                        | Required? | Default                     | Example                    |
 | --------------------------- | :-------: | --------------------------- | -------------------------- |
@@ -59,7 +25,7 @@ After v2.4, no further work will be done for v2. All future updates will be for 
 | git_config_email            |           | 'action@github.com'         |                            |
 | git_config_pull_rebase      |           | 'false'                     |                            |
 
-## Input Change Table (v2 -> v3)
+# Input Change Table (v2 -> v3)
 
 | v2                     | v3                          |
 | ---------------------- | --------------------------- |
@@ -75,7 +41,7 @@ After v2.4, no further work will be done for v2. All future updates will be for 
 | git_email              | git_config_email            |
 | git_pull_rebase_config | git_config_pull_rebase      |
 
-## Output Variables
+# Output Variables
 
 | Name            | Output     | Description |
 | --------------- | ---------- | ----------- |
@@ -98,11 +64,11 @@ The syntax for checking outputs in workflows is very specific. If you have synta
 
 New outputs can be added on request. Please [open an issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues) describing your needs, and we can work out a good solution.
 
-## Setup Notes
+# Setup Notes
 
 Most of the sync action setup is pretty straightforward, but there have been some issues raised in the past that I wanted to address - especially syncing between private repos. These notes cover working with the Github checkout action, setup for public and private repos, and examples of using the advanced input vars for specific sync situations.
 
-### Public & Private Upstream Repos
+## Public & Private Upstream Repos
 
 In my [sample workflow](), I use Github's [actions/checkout]() action as the first step in order to quickly check out the target repo. Unless you have a custom checkout step in place, it's pretty likely you'll be using this same action.
 
@@ -143,7 +109,7 @@ Now that you've done this, your target repo credentials won't persist after chec
 
 > **Pro Tip:** The new Test Mode in v3 will help you verify that your setup is correct! If there are any issues in the checkout or sync action configurations, the tests will suggest which input values to check to solve the problem. Super useful!
 
-### Scenarios for Advanced Input
+## Scenarios for Advanced Input
 
 Some of you have specific syncing needs that aren't covered by default settings, so here's a running list of option configs to help figure things out. These are things that other devs have asked about previously, and if you know of any other great configurations for specific use cases, please share them!
 
@@ -154,13 +120,8 @@ This sync action will not handle merging commit conflicts for you. That's your m
 To overwrite and keep the upstream repo commits => `git_pull_args: '-s recursive -XTheirs'`
 To overwrite and keep the target repo commits => `git_pull_args: '-s recursive -XOurs'`
 
-#### When your target and upstream branches don't share a common ancestor
+### When your target and upstream branches don't share a common ancestor
 
 This will allow divergent histories to be merged, but results may not be as expected. Your mileage may vary here.
 
 Set => `git_pull_args: '--allow-unrelated-histories'`
-
-## Possible Upcoming Features
-
-- **SSH Auth:** The action currently uses HTTPS auth. It would be a bit of work to figure out adding SSH, but if there's a need for it then I'm open to it. Discuss in issue #xxx.
-- **Local Mode:** It could be handy to run this action locally on your machine. It's probably close to functional. already, but I'm unsure what special considerations must be made. Discuss in issue #xxx.
