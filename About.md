@@ -32,5 +32,5 @@ After v2.4, no further work will be done for v2. All future updates will be for 
 
 ## Possible Upcoming Features
 
-- **SSH Auth:** The action currently uses HTTPS auth. It would be a bit of work to figure out adding SSH, but if there's a need for it then I'm open to it. Discuss in issue #xxx.
-- **Local Mode:** It could be handy to run this action locally on your machine. It's probably close to functional. already, but I'm unsure what special considerations must be made. Discuss in issue #xxx.
+- **SSH Auth:** The action currently uses HTTPS auth. It would be a bit of work to figure out adding SSH, but if there's a need for it then I'm open to it. Discuss in [issue #17](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues/17).
+- **Local Mode:** It could be handy to run this action locally on your machine. It's probably close to functional. already, but I'm unsure what special considerations must be made. Discuss in [issue #30](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues/30).
