@@ -109,20 +109,3 @@ To fix this, you have to set `persist-credentials: false` in the checkout step.
 Now that you've done this, your target repo credentials won't persist after checkout. If you were wondering why the sync action requires you to set `target_repo_token: ${{ secrets.GITHUB_TOKEN }}`, this is why! When the action pushes the synced commits later, it needs authorization to do it. So I made it a requirement to avoid confusion.
 
 > **Pro Tip:** The new Test Mode in v3 will help you verify that your setup is correct! If there are any issues in the checkout or sync action configurations, the tests will suggest which input values to check to solve the problem. Super useful!
-
-## Scenarios for Advanced Input
-
-Some of you have specific syncing needs that aren't covered by default settings, so here's a running list of option configs to help figure things out. These are things that other devs have asked about previously, and if you know of any other great configurations for specific use cases, please share them!
-
-#### When you want to sync with an active working branch
-
-This sync action will not handle merging commit conflicts for you. That's your mess to figure out. However, you _can_ do basic conflict selection between 'theirs' or 'ours' using the `git_pull_args` input. Be careful with the results.
-
-To overwrite and keep the upstream repo commits => `git_pull_args: '-s recursive -Xtheirs'`
-To overwrite and keep the target repo commits => `git_pull_args: '-s recursive -Xours'`
-
-### When your target and upstream branches don't share a common ancestor
-
-This will allow divergent histories to be merged, but results may not be as expected. Your mileage may vary here.
-
-Set => `git_pull_args: '--allow-unrelated-histories'`
