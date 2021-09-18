@@ -9,7 +9,13 @@ To overwrite and keep the target repo commits => `upstream_pull_args: '-s recurs
 
 ## When your target and upstream branches don't share a common ancestor
 
-This will allow divergent histories to be merged, but results may not be as expected. Your mileage may vary here.
+For example - you forked a repo, and then you added this action to the default branch of the repo to keep it synced with the matching upstream branch. Now your target and upstream branches have divergent histories! The sync fails with a git error.
+
+`fatal: refusing to merge unrelated histories`
+
+This will probably be a very common scenario. 🤷‍♂️
+
+Another way this happens is if you commit your work on the branch you're syncing. Adding this bit to your input will allow divergent histories to be merged, but keep an eye on your results.
 
 Set => `upstream_pull_args: '--allow-unrelated-histories'`
 
