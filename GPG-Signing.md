@@ -22,7 +22,7 @@ steps:
         git_user_signingkey: true    # sets GPG key
         git_commit_gpgsign: true     # sets all commits to use signing (no need to modify sync args)
 
-    # Step 2: run sync action - you know how this goes...
+    # Step 3: run sync action - you know how this goes...
     - name: Pull (Fast-Forward) upstream changes
       uses: aormsby/Fork-Sync-With-Upstream-action@v3.1
       with:
