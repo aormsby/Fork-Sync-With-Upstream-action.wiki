@@ -31,7 +31,7 @@
 | --------------- | ---------- | ----------- |
 | has_new_commits | true/false | Outputs true if new commits were found in the remote repo, false if target repo already has the latest updates. |
 
-The syntax for checking outputs in workflows is very specific. If you have syntax, your output checks won't work as expected. Please note the different ways to access and compare output values in these samples--
+The syntax for checking outputs in workflows is very specific. If you have syntax problems, your output checks won't work as expected. Please note the different ways to access and compare output values in these samples--
 
 ```yaml
     - name: New commits found
