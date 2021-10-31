@@ -15,15 +15,19 @@
 
 ## Advanced Use
 
-| Name                        | Required? | Default                     | Example                    |
-| --------------------------- | :-------: | --------------------------- | -------------------------- |
-| target_branch_checkout_args |           |                             | '--recurse-submodules'     |
-| git_log_format_args         |           | '--pretty=oneline'          | '--graph --pretty=oneline' |
-| upstream_pull_args          |           |                             | '--ff-only --tags'         |
-| target_branch_push_args     |           |                             | '--force'                  |
-| git_config_user             |           | 'GH Action - Upstream Sync' |                            |
-| git_config_email            |           | 'action@github.com'         |                            |
-| git_config_pull_rebase      |           | 'false'                     |                            |
+| Name                        |     Required?      | Default                     | Example                             |
+| --------------------------- | :----------------: | --------------------------- | ----------------------------------- |
+| host_domain                 | :white_check_mark: | 'github.com'                | 'github.com'                        |
+| shallow_since               | :white_check_mark: | '1 month ago'               | '2 days ago', '3 weeks 7 hours ago' |
+| target_branch_checkout_args |                    |                             | '--recurse-submodules'              |
+| git_log_format_args         |                    | '--pretty=oneline'          | '--graph --pretty=oneline'          |
+| upstream_pull_args          |                    |                             | '--ff-only --tags'                  |
+| target_branch_push_args     |                    |                             | '--force'                           |
+| git_config_user             |                    | 'GH Action - Upstream Sync' |                                     |
+| git_config_email            |                    | 'action@github.com'         |                                     |
+| git_config_pull_rebase      |                    | 'false'                     |                                     |
+
+`shallow_since` -> Value should match the time between workflow runs to get the history depth required (but no more) for a good check of new commits to sync
 
 # Output Variables
 
