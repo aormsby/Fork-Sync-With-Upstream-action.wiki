@@ -1,10 +1,14 @@
 ### For v3.1 and higher
 
-Github Actions do not support GPG signing using the trusty default `actions@github.com` actions email, but you can create a service account with a GPG key and use that as the author of your actions. However, the sync action does not support GPG signing by default. I recommend using the [Import GPG](https://github.com/marketplace/actions/import-gpg) action in your worfklow as a pre-sync step. A quick example setup for you --
+The default user email for Github Actions is `actions@github.com`, but GPG signing is not supported when using that email. You can create a service account with a GPG key and use that as the author of your actions.
+
+Fork Sync does not support GPG signing by default. I recommend using the [Import GPG](https://github.com/marketplace/actions/import-gpg) action in your worfklow as a pre-sync step.
+
+## Sample
 
 ```yaml
 steps:
-    # Step 1: run a standard checkout action, provided by github
+    # Step 1: run a standard checkout action, provided by Github
     - name: Checkout repo
       uses: actions/checkout@v2
       with:
@@ -33,4 +37,4 @@ steps:
         yada
 ```
 
-Further instructions on setting up the `gpg_private_key` and `passphrase` can be found in the Import GPG readme.
+Further instructions on setting up the `gpg_private_key` and `passphrase` can be found in the Import GPG docs.
