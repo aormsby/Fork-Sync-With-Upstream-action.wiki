@@ -19,7 +19,7 @@ steps:
     
     # Step 2: set up GPG config
     - name: Import GPG key
-      uses: crazy-max/ghaction-import-gpg@v4
+      uses: crazy-max/ghaction-import-gpg@v4 # or whatever is latest
       with:
         gpg_private_key: ${{ secrets.GPG_KEY }}
         passphrase: ${{ secrets.PASSPHRASE }}
