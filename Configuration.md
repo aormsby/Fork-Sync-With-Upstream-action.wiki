@@ -29,6 +29,12 @@
 
 `shallow_since` -> Value should match the time between workflow runs to get the history depth required (but no more) for a good check of new commits to sync. Any longer time would fetch unnecessary commit histories.
 
+### Git Config Settings
+
+Some basic git config settings must be in place to pull and push data during the action. As seen above, the user/email/rebase inputs are required and have default values. When this action is finished running, they are reset to their values before the action.
+
+> Set any git config values to `null` to skip their configuration during the Fork Sync step.
+
 # Output Variables
 
 | Name            | Output     | Description |
