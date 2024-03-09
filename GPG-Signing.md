@@ -1,4 +1,4 @@
-### For v3.1 and higher
+## For v3.1 and higher
 
 The default user email for Github Actions is `actions@github.com`, but GPG signing is not supported when using that email. You can create a service account with a GPG key and use that as the author of your actions.
 
