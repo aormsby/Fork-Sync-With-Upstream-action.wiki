@@ -1,6 +1,6 @@
-## Input Variables (v3)
+# Input Variables (v3)
 
-### Core Use
+## Core Use
 
 | Name                       |     Required?      | Default | Example                                  |
 | -------------------------- | :----------------: | ------- | ---------------------------------------- |
@@ -11,9 +11,9 @@
 | upstream_sync_branch       | :white_check_mark: |         | 'master', 'main', 'my-branch'            |
 | test_mode                  |                    | false   | true / false                             |
 
-**Important:** `target_repo_token` must always be passed with `${{ secrets.GITHUB_TOKEN }}` as its value. See [setup notes](#setup-notes) below for details.
+**Important:** `target_repo_token` must always be passed with `${{ secrets.GITHUB_TOKEN }}` as its value. See [private setup notes](#private) below for details regarding persisted credentials.
 
-### Advanced Use
+## Advanced Use
 
 | Name                        |     Required?      | Default                     | Example                             |
 | --------------------------- | :----------------: | --------------------------- | ----------------------------------- |
@@ -27,9 +27,9 @@
 | git_config_email            |                    | 'action@github.com'         |                                     |
 | git_config_pull_rebase      |                    | 'false'                     |                                     |
 
-`shallow_since` -> Value should match the time between workflow runs to get the history depth required (but no more) for a good check of new commits to sync
+`shallow_since` -> Value should match the time between workflow runs to get the history depth required (but no more) for a good check of new commits to sync. Any longer time would fetch unnecessary commit histories.
 
-## Output Variables
+# Output Variables
 
 | Name            | Output     | Description |
 | --------------- | ---------- | ----------- |
@@ -50,11 +50,11 @@ The syntax for checking outputs in workflows is very specific. If you have synta
       run: echo ${{ steps.sync.outputs.has_new_commits }}
 ```
 
-New outputs can be added on request. Please [open an issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues) describing your needs, and we can work out a good solution.
+New outputs can be added on request. Please [open an issue](https://github.com/aormsby/Fork-Sync-With-Upstream-action/issues) describing your needs.
 
-##  Upstream Repo Setup
+#  Upstream Repo Setup
 
-### Public
+## Public
 
 In the [sample workflow](https://github.com/aormsby/Fork-Sync-With-Upstream-action/tree/v3-rewrite#sample-workflow), I use Github's [actions/checkout](https://github.com/actions/checkout) action as the first step in order to quickly check out the target repo. Unless you have a custom checkout step in place, it's pretty likely you'll be using this same step.
 
@@ -69,7 +69,7 @@ If your upstream repo is **public**, you can use a rather simple setup for check
 
 Setting the `ref` input to the same value your `target_sync_branch` will check out that branch at its head, and you can be confident you have the right branch checked out for your work. The sync action also tries to check out your selected branch as a fallback measure.
 
-#### fetch-depth
+### fetch-depth
 
 However, the sync action can fail if your checkout `ref` doesn't match your target sync branch. The checkout action with a `ref` is scoped to only checkout the given branch. You get around this by modifying the fetch depth settings in the checkout step to fetch history for all branches and tags.
 
@@ -83,7 +83,7 @@ This is most likely to be needed when you're running a workflow that does more w
 
 > **Caution:** Fetching all history is probably slow and undesirable for very large repos. Use this option wisely.
 
-### Private
+## Private
 
 For private upstream repos you'll need to **modify checkout** and **include a private repo token**.
 
