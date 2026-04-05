@@ -2,14 +2,15 @@
 
 ## Core Use
 
-| Name                       |     Required?      | Default | Example                                  |
-| -------------------------- | :----------------: | ------- | ---------------------------------------- |
-| target_sync_branch         | :white_check_mark: |         | 'master', 'main', 'my-branch'            |
-| target_repo_token          | :white_check_mark: |         | ${{ secrets.GITHUB_TOKEN }}              |
-| upstream_repo_access_token |                    |         | ${{ secrets.NAME_OF_TOKEN }}             |
-| upstream_sync_repo         | :white_check_mark: |         | 'aormsby/Fork-Sync-With-Upstream-action' |
-| upstream_sync_branch       | :white_check_mark: |         | 'master', 'main', 'my-branch'            |
-| test_mode                  |                    | false   | true / false                             |
+| Name                       |     Required?      | Default      | Example                                  |
+| -------------------------- | :----------------: | ------------ | ---------------------------------------- |
+| target_host_domain         |                    | 'github.com' | 'codeberg.org'                           |
+| target_sync_branch         | :white_check_mark: |              | 'master', 'main', 'my-branch'            |
+| target_repo_token          | :white_check_mark: |              | ${{ secrets.GITHUB_TOKEN }}              |
+| upstream_repo_access_token |                    |              | ${{ secrets.NAME_OF_TOKEN }}             |
+| upstream_sync_repo         | :white_check_mark: |              | 'aormsby/Fork-Sync-With-Upstream-action' |
+| upstream_sync_branch       | :white_check_mark: |              | 'master', 'main', 'my-branch'            |
+| test_mode                  |                    | false        | true / false                             |
 
 **Important:** `target_repo_token` must always be passed with `${{ secrets.GITHUB_TOKEN }}` as its value. See [private setup notes](#private) below for details regarding persisted credentials.
 
